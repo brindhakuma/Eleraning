@@ -1,0 +1,21 @@
+<video id="video" width="600" controls>
+    <source src="{{ module.video.url }}" type="video/mp4">
+</video>
+
+<script>
+let video = document.getElementById("video");
+
+video.addEventListener("timeupdate", () => {
+    fetch("/save-progress/{{enrollment.id}}/",{
+        method:"POST",
+        headers:{
+            "X-CSRFToken":"{{csrf_token}}",
+            "Content-Type":"application/json"
+        },
+        body:JSON.stringify({
+            time:Math.floor(video.currentTime),
+            duration:Math.floor(video.duration)
+        })
+    })
+})
+</script>

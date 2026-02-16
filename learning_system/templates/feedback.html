@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+.form-card{
+    max-width:500px;
+    margin:auto;
+}
+
+.form-card form{
+    display:flex;
+    flex-direction:column;
+}
+
+.form-card input,
+.form-card textarea,
+.form-card select{
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ddd;
+    border-radius:8px;
+    font-size:15px;
+}
+
+.form-card button{
+    padding:12px;
+    background:#4a6cf7;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.form-card button:hover{
+    background:#2f55f4;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:20px;
+}
+</style>
+
+<div class="card form-card">
+    <h2 class="title">Submit Feedback</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button>Submit Review</button>
+    </form>
+</div>
+
+{% endblock %}

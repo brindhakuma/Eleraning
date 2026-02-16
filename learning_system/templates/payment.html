@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block content %}
+
+
+
+
+<div class="payment-container">
+
+    <div class="payment-card">
+        <h2>Checkout</h2>
+
+        <div class="course-box">
+            <h3>{{ course.title }}</h3>
+            
+            <span class="price">₹ {{ course.price }}</span>
+        </div>
+
+        <button id="pay-btn" class="pay-btn">Pay Now</button>
+
+        <p class="secure">🔒 Secure Payment via Razorpay</p>
+    </div>
+
+</div>
+
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<!-- <script>
+document.getElementById("pay-btn").onclick = function(){
+
+var options = {
+    "key": "{{key}}",
+    "order_id": "{{order_id}}",
+    "name": "Learning System",
+    "description": "{{course.title}}",
+
+    "handler": function (response){
+        window.location.href="/payment-success/{{course.id}}/";
+    }
+};
+
+var rzp1 = new Razorpay(options);
+rzp1.open();
+}
+</script> -->
+
+<script>
+document.getElementById("pay-btn").onclick = function(){
+
+var options = {
+    key: "{{key}}",
+    amount: "{{course.price}}00",  // REQUIRED
+    currency: "INR",               // REQUIRED
+    name: "Learning System",
+    description: "{{course.title}}",
+    order_id: "{{order_id}}",
+
+    handler: function (response){
+        window.location.href="/payment-success/{{course.id}}/";
+    }
+};
+
+var rzp1 = new Razorpay(options);
+rzp1.open();
+}
+</script>
+
+
+{% endblock %}

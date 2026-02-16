@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:linear-gradient(135deg,#4a6cf7,#6f86ff);
+    font-family:Segoe UI;
+}
+.box{
+    background:white;
+    padding:40px;
+    border-radius:12px;
+    width:300px;
+    text-align:center;
+}
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+button{
+    width:100%;
+    padding:12px;
+    background:#4a6cf7;
+    color:white;
+    border:none;
+    border-radius:8px;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>Login</h2>
+<form method="post">
+{% csrf_token %}
+<input name="username" placeholder="Username">
+<input type="password" name="password" placeholder="Password">
+<button>Login</button>
+</form>
+</div>
+
+</body>
+</html>

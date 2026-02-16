@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>My Learning Dashboard</h2>
+
+<div class="grid">
+{% for e in enrollments %}
+<div class="card">
+    <h3>{{e.course.title}}</h3>
+    <p>Progress: {{e.progress}}%</p>
+
+    <div style="background:#ddd;border-radius:20px;height:10px;">
+        <div style="
+            width:{{e.progress}}%;
+            background:#4a6cf7;
+            height:10px;
+            border-radius:20px;">
+        </div>
+    </div>
+
+    <a class="btn" href="/feedback/{{e.course.id}}">Review</a>
+</div>
+{% empty %}
+<p>You haven't enrolled yet.</p>
+{% endfor %}
+</div>
+
+{% endblock %}

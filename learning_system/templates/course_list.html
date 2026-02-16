@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Available Courses</h2>
+
+<div class="grid">
+{% for c in courses %}
+<div class="card">
+    <h3>{{c.title}}</h3>
+    <p>{{c.description}}</p>
+
+    <!-- {% if c.is_paid %}
+        <p>Price: ₹{{c.price}}</p>
+    {% else %}
+        <p style="color:green">Free</p>
+    {% endif %} -->
+
+    {% if c.is_paid %}
+    <p>Price: ₹{{c.price}}</p>
+    
+    <a class="btn" href="{% url 'payment' c.id %}">Enroll</a>
+{% else %}
+    <p style="color:green">Free</p>
+    <a class="btn" href="{% url 'enroll' c.id %}">Enroll</a>
+{% endif %}
+
+    <!-- <a class="btn" href="/enroll/{{c.id}}/">Enroll</a> -->
+</div>
+{% endfor %}
+</div>
+
+{% endblock %}
+
